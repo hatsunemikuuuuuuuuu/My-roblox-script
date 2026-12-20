@@ -1,0 +1,210 @@
+local parent = game:GetService("CoreGui") or game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+
+if parent:FindFirstChild("TalentlessSongHub") then
+    parent.TalentlessSongHub:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "TalentlessSongHub"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = parent
+
+local ToggleButton = Instance.new("TextButton")
+local ToggleCorner = Instance.new("UICorner")
+
+ToggleButton.Name = "ToggleButton"
+ToggleButton.Size = UDim2.new(0, 100, 0, 45)
+ToggleButton.Position = UDim2.new(0.05, 0, 0.15, 0)
+ToggleButton.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleButton.Font = Enum.Font.SourceSansBold
+ToggleButton.TextSize = 16
+ToggleButton.Text = "GUI ON/OFF"
+ToggleButton.BorderSizePixel = 0
+ToggleButton.Active = true
+ToggleButton.Draggable = true
+ToggleButton.Parent = ScreenGui
+
+ToggleCorner.CornerRadius = UDim.new(0, 10)
+ToggleCorner.Parent = ToggleButton
+
+local MainFrame = Instance.new("Frame")
+local MainCorner = Instance.new("UICorner")
+local MainTitle = Instance.new("TextLabel")
+
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 320, 0, 400)
+MainFrame.Position = UDim2.new(0.5, -160, 0.5, -200)
+MainFrame.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+MainFrame.BorderSizePixel = 0
+MainFrame.Visible = true
+MainFrame.Parent = ScreenGui
+
+MainCorner.CornerRadius = UDim.new(0, 12)
+MainCorner.Parent = MainFrame
+
+MainTitle.Name = "MainTitle"
+MainTitle.Size = UDim2.new(1, 0, 0, 45)
+MainTitle.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+MainTitle.TextColor3 = Color3.fromRGB(240, 240, 240)
+MainTitle.Font = Enum.Font.GothamBold
+MainTitle.TextSize = 18
+MainTitle.Text = "FULL RUSH-RUSH AUTO PIANO HUB"
+MainTitle.BorderSizePixel = 0
+MainTitle.Parent = MainFrame
+
+local TitleCorner = Instance.new("UICorner")
+TitleCorner.CornerRadius = UDim.new(0, 12)
+TitleCorner.Parent = MainTitle
+
+local CoverFrame = Instance.new("Frame")
+CoverFrame.Size = UDim2.new(1, 0, 0, 10)
+CoverFrame.Position = UDim2.new(0, 0, 0, 35)
+CoverFrame.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+CoverFrame.BorderSizePixel = 0
+CoverFrame.ZIndex = 0
+CoverFrame.Parent = MainTitle
+
+local ScrollFrame = Instance.new("ScrollingFrame")
+local UIListLayout = Instance.new("UIListLayout")
+local UIPadding = Instance.new("UIPadding")
+
+ScrollFrame.Name = "ScrollFrame"
+ScrollFrame.Size = UDim2.new(1, -20, 1, -65)
+ScrollFrame.Position = UDim2.new(0, 10, 0, 55)
+ScrollFrame.BackgroundTransparency = 1
+ScrollFrame.BorderSizePixel = 0
+ScrollFrame.ScrollBarThickness = 6
+ScrollFrame.ScrollBarImageColor3 = Color3.fromRGB(100, 100, 100)
+ScrollFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+ScrollFrame.Parent = MainFrame
+
+UIListLayout.Parent = ScrollFrame
+UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+UIListLayout.Padding = UDim.new(0, 10)
+
+UIPadding.Parent = ScrollFrame
+UIPadding.PaddingTop = UDim.new(0, 5)
+UIPadding.PaddingBottom = UDim.new(0, 10)
+
+UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    ScrollFrame.CanvasSize = UDim2.new(0, 0, 0, UIListLayout.AbsoluteContentSize.Y + 20)
+end)
+
+local function CreateSongButton(name, callback)
+    local Button = Instance.new("TextButton")
+    local Corner = Instance.new("UICorner")
+    
+    Button.Name = name .. "Btn"
+    Button.Size = UDim2.new(1, 0, 0, 45)
+    Button.BackgroundColor3 = Color3.fromRGB(55, 55, 55)
+    Button.TextColor3 = Color3.fromRGB(240, 240, 240)
+    Button.Font = Enum.Font.GothamSemibold
+    Button.TextSize = 14
+    Button.Text = name
+    Button.BorderSizePixel = 0
+    Button.Parent = ScrollFrame
+    
+    Corner.CornerRadius = UDim.new(0, 8)
+    Corner.Parent = Button
+    
+    Button.MouseEnter:Connect(function()
+        Button.BackgroundColor3 = Color3.fromRGB(75, 75, 75)
+    end)
+    Button.MouseLeave:Connect(function()
+        Button.BackgroundColor3 = Color3.fromRGB(55, 55, 55)
+    end)
+    
+    Button.MouseButton1Click:Connect(function()
+        Button.BackgroundColor3 = Color3.fromRGB(120, 120, 120)
+        task.wait(0.15)
+        Button.BackgroundColor3 = Color3.fromRGB(55, 55, 55)
+        
+        local success, err = pcall(callback)
+        if not success then
+            warn("Lỗi khi chạy script " .. name .. ": " .. tostring(err))
+        end
+    end)
+end
+
+CreateSongButton("Rush C", function()
+    bpm = 120
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/682a1740e7a70245adee76e2bfa0dd92/raw/custom_song.lua", true))()
+end)
+
+CreateSongButton("Rush G", function()
+    bpm = 120
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/2312d3be28fc2c5a8a3e16b29678ba23/raw/custom_song.lua", true))()
+end)
+
+CreateSongButton("Rush D", function()
+    bpm = 120
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/b558fbfd8a1b9e35a00c379fd8a29e8a/raw/custom_song.lua", true))()
+end)
+
+CreateSongButton("Rush A", function()
+    bpm = 120
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/f0ac09ba871f72e72ef8e2aaacb11b9f/raw/custom_song.lua", true))()
+end)
+
+CreateSongButton("Rush B", function()
+    bpm = 167
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/b4c2b2937d2fa899fc1f9fffd2baad94/raw/custom_song.lua", true))()
+end)
+
+CreateSongButton("Rush King", function()
+    bpm = 30
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/90aca33302c960448584eed8e46f45b9/raw/custom_song.lua", true))()
+end)
+
+CreateSongButton("Rush F", function()
+    bpm = 120
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/bb33580ade0256b42f6e0a686e1cfcf5/raw/custom_song.lua", true))()
+end)
+
+CreateSongButton("Rush E", function()
+    bpm = 120
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/cc50d5a440fa7c242371a54f8a41a614/raw/custom_song.lua", true))()
+end)
+
+CreateSongButton("Rush Ankha", function()
+    bpm = 100
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/60accb8b465578dfd22468bd4e8c8958/raw/custom_song.lua", true))()
+end)
+
+CreateSongButton("Rush Pigges", function()
+    bpm = 325
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/83279fd94f20c6f96e36d8a8dd6b11bf/raw/custom_song.lua", true))()
+end)
+
+CreateSongButton("Rush Astron", function()
+    bpm = 209
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/83b1fcee055535b037757f19cef22d6a/raw/custom_song.lua", true))()
+end)
+
+CreateSongButton("Rush E 2", function()
+    bpm = 185
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/6a337bc4fbaf2301f7d6d7a2fcd0ecce/raw/custom_song.lua", true))()
+end)
+
+CreateSongButton("Rush Circus", function()
+    bpm = 120
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/7d8b0f6e0fd13b33f97340731fa9ca05/raw/custom_song.lua", true))()
+end)
+
+ToggleButton.MouseButton1Click:Connect(function()
+    MainFrame.Visible = not MainFrame.Visible
+end)
