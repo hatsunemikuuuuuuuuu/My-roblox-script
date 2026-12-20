@@ -1,0 +1,565 @@
+local ScreenGui = Instance.new("ScreenGui")
+local ToggleButton = Instance.new("TextButton")
+local MainHub = Instance.new("Frame")
+local HubCorner = Instance.new("UICorner")
+local Title = Instance.new("TextLabel")
+local Subtitle = Instance.new("TextLabel")
+local MikuBadge = Instance.new("Frame")
+local MikuBadgeCorner = Instance.new("UICorner")
+local HairLeft = Instance.new("Frame")
+local HairLeftCorner = Instance.new("UICorner")
+local HairRight = Instance.new("Frame")
+local HairRightCorner = Instance.new("UICorner")
+local Head = Instance.new("Frame")
+local HeadCorner = Instance.new("UICorner")
+local Bangs = Instance.new("Frame")
+local BangsCorner = Instance.new("UICorner")
+local EyeLeft = Instance.new("Frame")
+local EyeLeftCorner = Instance.new("UICorner")
+local EyeRight = Instance.new("Frame")
+local EyeRightCorner = Instance.new("UICorner")
+local Tie = Instance.new("Frame")
+local TieCorner = Instance.new("UICorner")
+local ScrollFrame = Instance.new("ScrollingFrame")
+local ScrollLayout = Instance.new("UIListLayout")
+local ScrollPadding = Instance.new("UIPadding")
+
+local Popup = Instance.new("Frame")
+local PopupCorner = Instance.new("UICorner")
+local PopupTitle = Instance.new("TextLabel")
+local PopupClose = Instance.new("TextButton")
+local PopupRow = Instance.new("Frame")
+
+ScreenGui.Name = "MikuPianoHub"
+ScreenGui.Parent = game:GetService("CoreGui") or game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.ResetOnSpawn = false
+
+local MikuBlue = Color3.fromRGB(57, 197, 187)
+local MikuDarkBlue = Color3.fromRGB(24, 66, 74)
+local MikuPanelBlue = Color3.fromRGB(32, 86, 96)
+local GrayText = Color3.fromRGB(190, 198, 202)
+local GraySubText = Color3.fromRGB(150, 160, 166)
+local TetoRed = Color3.fromRGB(214, 52, 84)
+local NeruYellow = Color3.fromRGB(244, 212, 66)
+local WhiteHat = Color3.fromRGB(242, 245, 248)
+
+ToggleButton.Name = "ToggleButton"
+ToggleButton.Parent = ScreenGui
+ToggleButton.Position = UDim2.new(0.05, 0, 0.15, 0)
+ToggleButton.Size = UDim2.new(0, 106, 0, 40)
+ToggleButton.BackgroundColor3 = MikuPanelBlue
+ToggleButton.TextColor3 = GrayText
+ToggleButton.Text = "gui on/off"
+ToggleButton.Font = Enum.Font.SourceSansBold
+ToggleButton.TextSize = 16
+ToggleButton.BorderSizePixel = 0
+
+local BtnCorner = Instance.new("UICorner")
+BtnCorner.CornerRadius = UDim.new(0, 8)
+BtnCorner.Parent = ToggleButton
+
+local BtnStroke = Instance.new("UIStroke")
+BtnStroke.Color = MikuBlue
+BtnStroke.Thickness = 1.5
+BtnStroke.Parent = ToggleButton
+
+local dragStart, startPos
+local UserInputService = game:GetService("UserInputService")
+
+ToggleButton.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragStart = input.Position
+        startPos = ToggleButton.Position
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                dragStart = nil
+            end
+        end)
+    end
+end)
+
+ToggleButton.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+        if dragStart then
+            local delta = input.Position - dragStart
+            ToggleButton.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+        end
+    end
+end)
+
+MainHub.Name = "MainHub"
+MainHub.Parent = ScreenGui
+MainHub.Position = UDim2.new(0.35, 0, 0.25, 0)
+MainHub.Size = UDim2.new(0, 360, 0, 290)
+MainHub.BackgroundColor3 = MikuDarkBlue
+MainHub.BorderSizePixel = 0
+MainHub.Visible = true
+
+HubCorner.CornerRadius = UDim.new(0, 12)
+HubCorner.Parent = MainHub
+
+local HubStroke = Instance.new("UIStroke")
+HubStroke.Color = MikuBlue
+HubStroke.Thickness = 2
+HubStroke.Parent = MainHub
+
+MikuBadge.Name = "MikuBadge"
+MikuBadge.Parent = MainHub
+MikuBadge.Position = UDim2.new(0, 12, 0, 10)
+MikuBadge.Size = UDim2.new(0, 56, 0, 56)
+MikuBadge.BackgroundColor3 = Color3.fromRGB(18, 48, 56)
+MikuBadge.BorderSizePixel = 0
+
+MikuBadgeCorner.CornerRadius = UDim.new(0, 10)
+MikuBadgeCorner.Parent = MikuBadge
+
+local BadgeStroke = Instance.new("UIStroke")
+BadgeStroke.Color = MikuBlue
+BadgeStroke.Thickness = 1.2
+BadgeStroke.Parent = MikuBadge
+
+HairLeft.Parent = MikuBadge
+HairLeft.Position = UDim2.new(0, 2, 0, 10)
+HairLeft.Size = UDim2.new(0, 11, 0, 36)
+HairLeft.BackgroundColor3 = MikuBlue
+HairLeft.BorderSizePixel = 0
+HairLeftCorner.CornerRadius = UDim.new(1, 0)
+HairLeftCorner.Parent = HairLeft
+
+HairRight.Parent = MikuBadge
+HairRight.Position = UDim2.new(1, -13, 0, 10)
+HairRight.Size = UDim2.new(0, 11, 0, 36)
+HairRight.BackgroundColor3 = MikuBlue
+HairRight.BorderSizePixel = 0
+HairRightCorner.CornerRadius = UDim.new(1, 0)
+HairRightCorner.Parent = HairRight
+
+Head.Parent = MikuBadge
+Head.Position = UDim2.new(0.5, -14, 0, 9)
+Head.Size = UDim2.new(0, 28, 0, 26)
+Head.BackgroundColor3 = Color3.fromRGB(252, 232, 220)
+Head.BorderSizePixel = 0
+HeadCorner.CornerRadius = UDim.new(0, 9)
+HeadCorner.Parent = Head
+
+Bangs.Parent = Head
+Bangs.Position = UDim2.new(0, 0, 0, 0)
+Bangs.Size = UDim2.new(1, 0, 0, 10)
+Bangs.BackgroundColor3 = MikuBlue
+Bangs.BorderSizePixel = 0
+BangsCorner.CornerRadius = UDim.new(0, 7)
+BangsCorner.Parent = Bangs
+
+EyeLeft.Parent = Head
+EyeLeft.Position = UDim2.new(0, 6, 0, 13)
+EyeLeft.Size = UDim2.new(0, 4, 0, 7)
+EyeLeft.BackgroundColor3 = Color3.fromRGB(26, 128, 136)
+EyeLeft.BorderSizePixel = 0
+EyeLeftCorner.CornerRadius = UDim.new(1, 0)
+EyeLeftCorner.Parent = EyeLeft
+
+EyeRight.Parent = Head
+EyeRight.Position = UDim2.new(1, -10, 0, 13)
+EyeRight.Size = UDim2.new(0, 4, 0, 7)
+EyeRight.BackgroundColor3 = Color3.fromRGB(26, 128, 136)
+EyeRight.BorderSizePixel = 0
+EyeRightCorner.CornerRadius = UDim.new(1, 0)
+EyeRightCorner.Parent = EyeRight
+
+Tie.Parent = MikuBadge
+Tie.Position = UDim2.new(0.5, -4, 0, 36)
+Tie.Size = UDim2.new(0, 8, 0, 14)
+Tie.BackgroundColor3 = MikuBlue
+Tie.BorderSizePixel = 0
+TieCorner.CornerRadius = UDim.new(0, 3)
+TieCorner.Parent = Tie
+
+Title.Name = "Title"
+Title.Parent = MainHub
+Title.Position = UDim2.new(0, 76, 0, 12)
+Title.Size = UDim2.new(1, -86, 0, 26)
+Title.BackgroundTransparency = 1
+Title.Text = "VOCALOID"
+Title.TextColor3 = GrayText
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 20
+
+Subtitle.Name = "Subtitle"
+Subtitle.Parent = MainHub
+Subtitle.Position = UDim2.new(0, 76, 0, 38)
+Subtitle.Size = UDim2.new(1, -86, 0, 18)
+Subtitle.BackgroundTransparency = 1
+Subtitle.Text = "Auto Piano Script Hub"
+Subtitle.TextColor3 = GraySubText
+Subtitle.TextXAlignment = Enum.TextXAlignment.Left
+Subtitle.Font = Enum.Font.SourceSansItalic
+Subtitle.TextSize = 14
+
+ScrollFrame.Name = "ScrollFrame"
+ScrollFrame.Parent = MainHub
+ScrollFrame.Position = UDim2.new(0.04, 0, 0.26, 0)
+ScrollFrame.Size = UDim2.new(0.92, 0, 0.69, 0)
+ScrollFrame.BackgroundTransparency = 1
+ScrollFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+ScrollFrame.ScrollBarThickness = 4
+ScrollFrame.ScrollBarImageColor3 = MikuBlue
+
+ScrollLayout.Parent = ScrollFrame
+ScrollLayout.SortOrder = Enum.SortOrder.LayoutOrder
+ScrollLayout.Padding = UDim.new(0, 8)
+
+ScrollPadding.Parent = ScrollFrame
+ScrollPadding.PaddingTop = UDim.new(0, 5)
+ScrollPadding.PaddingBottom = UDim.new(0, 5)
+
+ScrollLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    ScrollFrame.CanvasSize = UDim2.new(0, 0, 0, ScrollLayout.AbsoluteContentSize.Y + 15)
+end)
+
+local function MakeDraggable(frame)
+    local dStart, sPos
+    frame.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dStart = input.Position
+            sPos = frame.Position
+            input.Changed:Connect(function()
+                if input.UserInputState == Enum.UserInputState.End then
+                    dStart = nil
+                end
+            end)
+        end
+    end)
+    frame.InputChanged:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+            if dStart then
+                local delta = input.Position - dStart
+                frame.Position = UDim2.new(sPos.X.Scale, sPos.X.Offset + delta.X, sPos.Y.Scale, sPos.Y.Offset + delta.Y)
+            end
+        end
+    end)
+end
+
+MakeDraggable(MainHub)
+
+Popup.Name = "ArtPopup"
+Popup.Parent = ScreenGui
+Popup.Position = UDim2.new(0.5, -155, 0.5, -72)
+Popup.Size = UDim2.new(0, 310, 0, 144)
+Popup.BackgroundColor3 = MikuDarkBlue
+Popup.BorderSizePixel = 0
+Popup.Visible = false
+
+PopupCorner.CornerRadius = UDim.new(0, 12)
+PopupCorner.Parent = Popup
+
+local PopupStroke = Instance.new("UIStroke")
+PopupStroke.Color = MikuBlue
+PopupStroke.Thickness = 2
+PopupStroke.Parent = Popup
+
+MakeDraggable(Popup)
+
+PopupTitle.Parent = Popup
+PopupTitle.Position = UDim2.new(0, 12, 0, 8)
+PopupTitle.Size = UDim2.new(1, -54, 0, 22)
+PopupTitle.BackgroundTransparency = 1
+PopupTitle.Text = "HATSUNE MIKU"
+PopupTitle.TextColor3 = GrayText
+PopupTitle.TextXAlignment = Enum.TextXAlignment.Left
+PopupTitle.Font = Enum.Font.GothamBold
+PopupTitle.TextSize = 15
+
+PopupClose.Parent = Popup
+PopupClose.Position = UDim2.new(1, -34, 0, 8)
+PopupClose.Size = UDim2.new(0, 24, 0, 22)
+PopupClose.BackgroundColor3 = MikuPanelBlue
+PopupClose.TextColor3 = GrayText
+PopupClose.Text = "X"
+PopupClose.Font = Enum.Font.GothamBold
+PopupClose.TextSize = 13
+PopupClose.BorderSizePixel = 0
+
+Instance.new("UICorner", PopupClose).CornerRadius = UDim.new(0, 6)
+
+PopupClose.MouseButton1Click:Connect(function()
+    Popup.Visible = false
+end)
+
+PopupRow.Parent = Popup
+PopupRow.Position = UDim2.new(0, 10, 0, 36)
+PopupRow.Size = UDim2.new(1, -20, 0, 98)
+PopupRow.BackgroundTransparency = 1
+
+local function ClearPopupRow()
+    for _, child in ipairs(PopupRow:GetChildren()) do
+        child:Destroy()
+    end
+end
+
+local function CreateCharaCard(xPos, width, labelText, hairColor, eyeColor, tailsMode, hatColor)
+    local Card = Instance.new("Frame")
+    Card.Parent = PopupRow
+    Card.Position = UDim2.new(0, xPos, 0, 0)
+    Card.Size = UDim2.new(0, width, 0, 98)
+    Card.BackgroundColor3 = Color3.fromRGB(18, 48, 56)
+    Card.BorderSizePixel = 0
+    Instance.new("UICorner", Card).CornerRadius = UDim.new(0, 8)
+    local cStroke = Instance.new("UIStroke")
+    cStroke.Color = hairColor
+    cStroke.Thickness = 1.2
+    cStroke.Parent = Card
+
+    local Art = Instance.new("Frame")
+    Art.Parent = Card
+    Art.Position = UDim2.new(0.5, -28, 0, 6)
+    Art.Size = UDim2.new(0, 56, 0, 64)
+    Art.BackgroundTransparency = 1
+
+    if tailsMode == "twintails" then
+        local hL = Instance.new("Frame")
+        hL.Parent = Art
+        hL.Position = UDim2.new(0, 2, 0, 12)
+        hL.Size = UDim2.new(0, 11, 0, 44)
+        hL.BackgroundColor3 = hairColor
+        hL.BorderSizePixel = 0
+        Instance.new("UICorner", hL).CornerRadius = UDim.new(1, 0)
+
+        local hR = Instance.new("Frame")
+        hR.Parent = Art
+        hR.Position = UDim2.new(1, -13, 0, 12)
+        hR.Size = UDim2.new(0, 11, 0, 44)
+        hR.BackgroundColor3 = hairColor
+        hR.BorderSizePixel = 0
+        Instance.new("UICorner", hR).CornerRadius = UDim.new(1, 0)
+    elseif tailsMode == "single" then
+        local hS = Instance.new("Frame")
+        hS.Parent = Art
+        hS.Position = UDim2.new(1, -13, 0, 12)
+        hS.Size = UDim2.new(0, 11, 0, 46)
+        hS.BackgroundColor3 = hairColor
+        hS.BorderSizePixel = 0
+        Instance.new("UICorner", hS).CornerRadius = UDim.new(1, 0)
+    end
+
+    local head = Instance.new("Frame")
+    head.Parent = Art
+    head.Position = UDim2.new(0.5, -14, 0, 12)
+    head.Size = UDim2.new(0, 28, 0, 27)
+    head.BackgroundColor3 = Color3.fromRGB(252, 232, 220)
+    head.BorderSizePixel = 0
+    Instance.new("UICorner", head).CornerRadius = UDim.new(0, 9)
+
+    local bangs = Instance.new("Frame")
+    bangs.Parent = head
+    bangs.Position = UDim2.new(0, 0, 0, 0)
+    bangs.Size = UDim2.new(1, 0, 0, 11)
+    bangs.BackgroundColor3 = hairColor
+    bangs.BorderSizePixel = 0
+    Instance.new("UICorner", bangs).CornerRadius = UDim.new(0, 7)
+
+    if tailsMode == "none" then
+        local backHair = Instance.new("Frame")
+        backHair.Parent = Art
+        backHair.Position = UDim2.new(0.5, -15, 0, 12)
+        backHair.Size = UDim2.new(0, 30, 0, 26)
+        backHair.BackgroundColor3 = hairColor
+        backHair.BorderSizePixel = 0
+        backHair.ZIndex = head.ZIndex - 1
+        Instance.new("UICorner", backHair).CornerRadius = UDim.new(0, 9)
+    end
+
+    if hatColor then
+        local hatTop = Instance.new("Frame")
+        hatTop.Parent = Art
+        hatTop.Position = UDim2.new(0.5, -16, 0, 2)
+        hatTop.Size = UDim2.new(0, 32, 0, 12)
+        hatTop.BackgroundColor3 = hatColor
+        hatTop.BorderSizePixel = 0
+        hatTop.ZIndex = head.ZIndex + 2
+        Instance.new("UICorner", hatTop).CornerRadius = UDim.new(0, 6)
+
+        local hatBrim = Instance.new("Frame")
+        hatBrim.Parent = Art
+        hatBrim.Position = UDim2.new(0.5, -21, 0, 11)
+        hatBrim.Size = UDim2.new(0, 42, 0, 5)
+        hatBrim.BackgroundColor3 = hatColor
+        hatBrim.BorderSizePixel = 0
+        hatBrim.ZIndex = head.ZIndex + 2
+        Instance.new("UICorner", hatBrim).CornerRadius = UDim.new(1, 0)
+    end
+
+    local eL = Instance.new("Frame")
+    eL.Parent = head
+    eL.Position = UDim2.new(0, 6, 0, 14)
+    eL.Size = UDim2.new(0, 4, 0, 7)
+    eL.BackgroundColor3 = eyeColor
+    eL.BorderSizePixel = 0
+    Instance.new("UICorner", eL).CornerRadius = UDim.new(1, 0)
+
+    local eR = Instance.new("Frame")
+    eR.Parent = head
+    eR.Position = UDim2.new(1, -10, 0, 14)
+    eR.Size = UDim2.new(0, 4, 0, 7)
+    eR.BackgroundColor3 = eyeColor
+    eR.BorderSizePixel = 0
+    Instance.new("UICorner", eR).CornerRadius = UDim.new(1, 0)
+
+    local tie = Instance.new("Frame")
+    tie.Parent = Art
+    tie.Position = UDim2.new(0.5, -4, 0, 40)
+    tie.Size = UDim2.new(0, 8, 0, 16)
+    tie.BackgroundColor3 = hairColor
+    tie.BorderSizePixel = 0
+    Instance.new("UICorner", tie).CornerRadius = UDim.new(0, 3)
+
+    local lbl = Instance.new("TextLabel")
+    lbl.Parent = Card
+    lbl.Position = UDim2.new(0, 0, 1, -22)
+    lbl.Size = UDim2.new(1, 0, 0, 20)
+    lbl.BackgroundTransparency = 1
+    lbl.Text = labelText
+    lbl.TextColor3 = GrayText
+    lbl.Font = Enum.Font.GothamBold
+    lbl.TextSize = 12
+end
+
+local function ShowTripleBakaArt()
+    ClearPopupRow()
+    PopupTitle.Text = "TRIPLE BAKA"
+    CreateCharaCard(0, 90, "TETO", TetoRed, Color3.fromRGB(140, 24, 52), "twintails", nil)
+    CreateCharaCard(100, 90, "MIKU", MikuBlue, Color3.fromRGB(26, 128, 136), "twintails", nil)
+    CreateCharaCard(200, 90, "NERU", NeruYellow, Color3.fromRGB(156, 122, 18), "single", nil)
+    Popup.Visible = true
+end
+
+local function ShowMikuTetoArt(songName)
+    ClearPopupRow()
+    PopupTitle.Text = "MIKU & TETO - " .. string.upper(songName)
+    CreateCharaCard(0, 140, "MIKU", MikuBlue, Color3.fromRGB(26, 128, 136), "twintails", nil)
+    CreateCharaCard(150, 140, "TETO", TetoRed, Color3.fromRGB(140, 24, 52), "twintails", nil)
+    Popup.Visible = true
+end
+
+local function ShowMikuArt(songName)
+    ClearPopupRow()
+    PopupTitle.Text = "HATSUNE MIKU - " .. string.upper(songName)
+    CreateCharaCard(0, 290, "MIKU", MikuBlue, Color3.fromRGB(26, 128, 136), "twintails", nil)
+    Popup.Visible = true
+end
+
+local function ShowShortYellowGirlArt(songName)
+    ClearPopupRow()
+    PopupTitle.Text = string.upper(songName)
+    CreateCharaCard(0, 290, "YOUNG GIRL", NeruYellow, Color3.fromRGB(156, 122, 18), "none", WhiteHat)
+    Popup.Visible = true
+end
+
+local function CreateHubButton(name, callback)
+    local NewButton = Instance.new("TextButton")
+    local NewCorner = Instance.new("UICorner")
+    local NewStroke = Instance.new("UIStroke")
+    
+    NewButton.Name = name
+    NewButton.Parent = ScrollFrame
+    NewButton.Size = UDim2.new(1, 0, 0, 45)
+    NewButton.BackgroundColor3 = MikuPanelBlue
+    NewButton.TextColor3 = GrayText
+    NewButton.Text = name
+    NewButton.Font = Enum.Font.SourceSansBold
+    NewButton.TextSize = 16
+    NewButton.BorderSizePixel = 0
+    
+    NewCorner.CornerRadius = UDim.new(0, 6)
+    NewCorner.Parent = NewButton
+    
+    NewStroke.Color = Color3.fromRGB(78, 156, 166)
+    NewStroke.Thickness = 1
+    NewStroke.Parent = NewButton
+    
+    NewButton.MouseButton1Click:Connect(function()
+        NewButton.BackgroundColor3 = MikuBlue
+        NewButton.TextColor3 = Color3.fromRGB(65, 72, 76)
+        task.wait(0.1)
+        NewButton.BackgroundColor3 = MikuPanelBlue
+        NewButton.TextColor3 = GrayText
+        
+        pcall(callback)
+    end)
+end
+
+CreateHubButton("triple baka", function()
+    ShowTripleBakaArt()
+    bpm = 178
+    _G.bpm = 178
+    shared.bpm = 178
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/04cb47fcf5c6def7b453cad0fa588562/raw/custom_song.lua", true))()
+end)
+
+CreateHubButton("popipo", function()
+    ShowMikuArt("popipo")
+    bpm = 150
+    _G.bpm = 150
+    shared.bpm = 150
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/9a56d81c13cda60b56702ee63d2dc2a8/raw/custom_song.lua", true))()
+end)
+
+CreateHubButton("levan pokka", function()
+    ShowMikuArt("levan pokka")
+    bpm = 119
+    _G.bpm = 119
+    shared.bpm = 119
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/a3febd42b5ecd19f745522b1c60ec2c9/raw/custom_song.lua", true))()
+end)
+
+CreateHubButton("Senbonzakura", function()
+    ShowMikuArt("Senbonzakura")
+    bpm = 150
+    _G.bpm = 150
+    shared.bpm = 150
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/e425fbcc0f6928516035ce89fbe63601/raw/custom_song.lua", true))()
+end)
+
+CreateHubButton("oo ee oo", function()
+    ShowMikuArt("oo ee oo")
+    bpm = 128
+    _G.bpm = 128
+    shared.bpm = 128
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/2f04a161936170f57cb29c319cbdecb8/raw/custom_song.lua", true))()
+end)
+
+CreateHubButton("pppp lak", function()
+    ShowMikuTetoArt("pppp lak")
+    bpm = 152
+    _G.bpm = 152
+    shared.bpm = 152
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/e9b3c7d4de9cab64f27d73ddf8191c42/raw/custom_song.lua", true))()
+end)
+
+CreateHubButton("young a girl", function()
+    ShowShortYellowGirlArt("young a girl")
+    bpm = 130
+    _G.bpm = 130
+    shared.bpm = 130
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/75bb0463891c5b6129532e78cdae58f0/raw/custom_song.lua", true))()
+end)
+
+CreateHubButton("Mesmerizer", function()
+    ShowMikuTetoArt("Mesmerizer")
+    bpm = 185
+    _G.bpm = 185
+    shared.bpm = 185
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/d372adc0dd42ff81d68ba7d2db8a44b0/raw/custom_song.lua", true))()
+end)
+
+ToggleButton.MouseButton1Click:Connect(function()
+    MainHub.Visible = not MainHub.Visible
+end)
