@@ -1,0 +1,104 @@
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "CustomScriptHub"
+ScreenGui.ResetOnSpawn = false
+
+local parentTarget = game:GetService("CoreGui")
+if not pcall(function() ScreenGui.Parent = parentTarget end) then
+    ScreenGui.Parent = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+end
+
+local ToggleButton = Instance.new("TextButton")
+ToggleButton.Name = "ToggleButton"
+ToggleButton.Size = UDim2.new(0, 100, 0, 35)
+ToggleButton.Position = UDim2.new(0.02, 0, 0.4, 0)
+ToggleButton.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleButton.Text = "GUI ON/OFF"
+ToggleButton.Font = Enum.Font.SourceSansBold
+ToggleButton.TextSize = 14
+ToggleButton.Parent = ScreenGui
+
+local MainHub = Instance.new("Frame")
+MainHub.Name = "MainHub"
+MainHub.Size = UDim2.new(0, 320, 0, 250)
+MainHub.Position = UDim2.new(0.3, 0, 0.3, 0)
+MainHub.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+MainHub.BorderSizePixel = 0
+MainHub.Visible = true
+MainHub.Active = true
+MainHub.Draggable = true
+MainHub.Parent = ScreenGui
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.Text = "Script Hub"
+Title.Font = Enum.Font.SourceSansBold
+Title.TextSize = 16
+Title.Parent = MainHub
+
+local ScrollFrame = Instance.new("ScrollingFrame")
+ScrollFrame.Size = UDim2.new(1, -10, 1, -40)
+ScrollFrame.Position = UDim2.new(0, 5, 0, 35)
+ScrollFrame.BackgroundTransparency = 1
+ScrollFrame.CanvasSize = UDim2.new(0, 0, 0, 500)
+ScrollFrame.ScrollBarThickness = 6
+ScrollFrame.Parent = MainHub
+
+local UIListLayout = Instance.new("UIListLayout")
+UIListLayout.Parent = ScrollFrame
+UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+UIListLayout.Padding = UDim.new(0, 5)
+
+ToggleButton.MouseButton1Click:Connect(function()
+    MainHub.Visible = not MainHub.Visible
+end)
+
+local Button1 = Instance.new("TextButton")
+Button1.Name = "RushEButton"
+Button1.Size = UDim2.new(1, -10, 0, 40)
+Button1.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+Button1.TextColor3 = Color3.fromRGB(255, 255, 255)
+Button1.Text = "Rush E Playable"
+Button1.Font = Enum.Font.SourceSans
+Button1.TextSize = 15
+Button1.Parent = ScrollFrame
+
+Button1.MouseButton1Click:Connect(function()
+    bpm = 70
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/f74105bf0ee7b2a6197b8c7dd082c01a/raw/custom_song.lua", true))()
+end)
+
+local Button2 = Instance.new("TextButton")
+Button2.Name = "RushBButton"
+Button2.Size = UDim2.new(1, -10, 0, 40)
+Button2.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+Button2.TextColor3 = Color3.fromRGB(255, 255, 255)
+Button2.Text = "Rush B Playable"
+Button2.Font = Enum.Font.SourceSans
+Button2.TextSize = 15
+Button2.Parent = ScrollFrame
+
+Button2.MouseButton1Click:Connect(function()
+    bpm = 150
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/bffd1a27f2b2f67b689738f0eef3528c/raw/custom_song.lua", true))()
+end)
+
+local Button3 = Instance.new("TextButton")
+Button3.Name = "RushCircusButton"
+Button3.Size = UDim2.new(1, -10, 0, 40)
+Button3.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+Button3.TextColor3 = Color3.fromRGB(255, 255, 255)
+Button3.Text = "Rush Circus Playable"
+Button3.Font = Enum.Font.SourceSans
+Button3.TextSize = 15
+Button3.Parent = ScrollFrame
+
+Button3.MouseButton1Click:Connect(function()
+    bpm = 120
+    loadstring(game:HttpGet("https://hellohellohell0.com/talentless-raw/loader_main.lua", true))()
+    loadstring(game:HttpGet("https://gist.githack.com/talentless-custom-songs/1401867c9104e7de984062c0e210122f/raw/custom_song.lua", true))()
+end)
